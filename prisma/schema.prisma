@@ -1,0 +1,59 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  techStack   String[]
+  imageUrl    String?
+  imageId     String?  // Cloudinary public_id
+  demoUrl     String?
+  repoUrl     String?
+  featured    Boolean  @default(false)
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Achievement {
+  id          String   @id @default(cuid())
+  title       String
+  issuer      String
+  date        DateTime
+  description String?
+  imageUrl    String?
+  imageId     String?  // Cloudinary public_id
+  category    String?
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Single-row profile (enforce one row in app logic)
+model Profile {
+  id           String   @id @default(cuid())
+  name         String
+  role         String
+  bio          String
+  photoUrl     String?
+  photoId      String?  // Cloudinary public_id
+  email        String?
+  phone        String?
+  githubUrl    String?
+  instagramUrl String?
+  linkedinUrl  String?
+  cvUrl        String?
+  cvId         String?  // Cloudinary public_id
+  updatedAt    DateTime @updatedAt
+}
