@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         playfairDisplay.variable
       )}
     >
-      <body className="min-h-full flex flex-col">
+      <body className="min-h-full flex flex-col" suppressHydrationWarning>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
